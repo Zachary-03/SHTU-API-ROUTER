@@ -1,0 +1,17 @@
+[Unit]
+Description=api2anthropic admin service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/your/project
+Environment=PYTHONUNBUFFERED=1
+Environment=API_MANAGER_DB_PATH=/path/to/your/project/data/apimanager.sqlite3
+Environment=ADMIN_BASIC_USERNAME=admin
+Environment=ADMIN_BASIC_PASSWORD=CHANGE_ME
+ExecStart=/path/to/your/project/run_admin.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

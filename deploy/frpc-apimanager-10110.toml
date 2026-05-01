@@ -1,0 +1,11 @@
+serverAddr = "your-frps-server.example.com"
+serverPort = 7000
+
+auth.token = "REPLACE_WITH_REAL_TOKEN"
+
+[[proxies]]
+name = "apimanager-10110"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 10110
+remotePort = 18010

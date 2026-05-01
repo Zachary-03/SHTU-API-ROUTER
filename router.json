@@ -1,0 +1,80 @@
+{
+  "providers": {
+    "stu": {
+      "protocol": "openai",
+      "endpoint": "https://your-upstream-provider.example.com/api/v1/chat",
+      "mode": "completion",
+      "api_key": "${UPSTREAM_API_KEY}"
+    },
+    "stu-gpt53-codex": {
+      "protocol": "openai",
+      "endpoint": "https://your-upstream-provider.example.com/api/v1/response",
+      "mode": "response",
+      "api_key": "${STU_GPT53_CODEX_API_KEY}"
+    },
+    "openai-official": {
+      "protocol": "openai",
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "api_key": "${OPENAI_API_KEY}"
+    },
+    "openai-custom": {
+      "protocol": "openai",
+      "endpoint": "https://your-openai-compatible-provider.example.com/v1/chat/completions",
+      "api_key": "${OPENAI_CUSTOM_API_KEY}",
+      "api_key_header": "Authorization",
+      "api_key_prefix": "Bearer "
+    },
+    "anthropic-official": {
+      "protocol": "anthropic",
+      "endpoint": "https://api.anthropic.com/v1/messages",
+      "api_key": "${ANTHROPIC_API_KEY}",
+      "anthropic_version": "2023-06-01"
+    },
+    "anthropic-custom": {
+      "protocol": "anthropic",
+      "endpoint": "https://your-anthropic-compatible-provider.example.com/v1/messages",
+      "api_key": "${ANTHROPIC_CUSTOM_API_KEY}",
+      "api_key_header": "x-api-key",
+      "api_key_prefix": "",
+      "anthropic_version": "2023-06-01"
+    }
+  },
+  "routes": {
+    "stu-gpt-5.4": {
+      "provider": "stu",
+      "upstream_model": "GPT-5.4"
+    },
+    "GPT-5.4": {
+      "provider": "stu",
+      "upstream_model": "GPT-5.4"
+    },
+    "gpt-5.3-codex": {
+      "provider": "stu-gpt53-codex",
+      "upstream_model": "gpt-5.3-codex"
+    },
+    "GPT-5.3-codex": {
+      "provider": "stu-gpt53-codex",
+      "upstream_model": "gpt-5.3-codex"
+    },
+    "gpt-4o": {
+      "provider": "openai-official",
+      "upstream_model": "gpt-4o"
+    },
+    "gpt-4.1-mini": {
+      "provider": "openai-custom",
+      "upstream_model": "gpt-4.1-mini"
+    },
+    "claude-sonnet-4-5": {
+      "provider": "anthropic-official",
+      "upstream_model": "claude-sonnet-4-5"
+    },
+    "claude-haiku-custom": {
+      "provider": "anthropic-custom",
+      "upstream_model": "claude-3-5-haiku-latest"
+    }
+  },
+  "default_route": {
+    "provider": "stu",
+    "upstream_model": "GPT-5.4"
+  }
+}

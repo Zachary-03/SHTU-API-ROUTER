@@ -1,0 +1,61 @@
+{
+  "providers": {
+    "stu": {
+      "protocol": "openai",
+      "endpoint": "https://your-upstream-provider.example.com/api/v1/chat",
+      "api_keys": ["${UPSTREAM_API_KEY}", "${UPSTREAM_API_KEY_BACKUP}"]
+    },
+    "openai-official": {
+      "protocol": "openai",
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "api_keys": ["${OPENAI_API_KEY}", "${OPENAI_API_KEY_BACKUP}"]
+    },
+    "openai-custom": {
+      "protocol": "openai",
+      "endpoint": "https://your-openai-compatible-provider.example.com/v1/chat/completions",
+      "api_key": "${OPENAI_CUSTOM_API_KEY}",
+      "api_key_header": "Authorization",
+      "api_key_prefix": "Bearer "
+    },
+    "anthropic-official": {
+      "protocol": "anthropic",
+      "endpoint": "https://api.anthropic.com/v1/messages",
+      "api_keys": ["${ANTHROPIC_API_KEY}", "${ANTHROPIC_API_KEY_BACKUP}"],
+      "anthropic_version": "2023-06-01"
+    },
+    "anthropic-custom": {
+      "protocol": "anthropic",
+      "endpoint": "https://your-anthropic-compatible-provider.example.com/v1/messages",
+      "api_key": "${ANTHROPIC_CUSTOM_API_KEY}",
+      "api_key_header": "x-api-key",
+      "api_key_prefix": "",
+      "anthropic_version": "2023-06-01"
+    }
+  },
+  "routes": {
+    "stu-gpt-5.4": {
+      "provider": "stu",
+      "upstream_model": "GPT-5.4"
+    },
+    "gpt-4o": {
+      "provider": "openai-official",
+      "upstream_model": "gpt-4o"
+    },
+    "gpt-4.1-mini": {
+      "provider": "openai-custom",
+      "upstream_model": "gpt-4.1-mini"
+    },
+    "claude-sonnet-4-5": {
+      "provider": "anthropic-official",
+      "upstream_model": "claude-sonnet-4-5"
+    },
+    "claude-haiku-custom": {
+      "provider": "anthropic-custom",
+      "upstream_model": "claude-sonnet-4-5"
+    }
+  },
+  "default_route": {
+    "provider": "stu",
+    "upstream_model": "GPT-5.4"
+  }
+}
